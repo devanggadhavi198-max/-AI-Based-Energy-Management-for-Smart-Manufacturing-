@@ -12,7 +12,7 @@ from src import config as C
 plt.rcParams.update({
     "font.size": C.FONT_SIZE, "axes.titlesize": C.FONT_SIZE, "axes.labelsize": C.FONT_SIZE,
     "xtick.labelsize": C.FONT_SIZE - 1, "ytick.labelsize": C.FONT_SIZE - 1, "legend.fontsize": C.FONT_SIZE - 1,
-    "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
+    "font.family": "serif", "font.serif": C.FONT_FAMILY, "mathtext.fontset": "stix", "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
 })
 BLUE, ORANGE, GREY = "#1f77b4", "#ff7f0e", "#7f7f7f"
 
@@ -68,7 +68,7 @@ def fig10_error_by_hour(preds):
         e = (p["y_true"] - p["y_pred"]).abs().groupby(pd.to_datetime(p["target_time"]).dt.hour).mean()
         ax.plot(e.index, e.values, marker="o", ms=2.5, lw=1, label=name)
     ax.set(xlabel="Hour of day (target interval)", ylabel="Mean absolute error [kWh]", xticks=range(0, 24, 3))
-    ax.legend(frameon=False, ncol=2)
+    ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
     save(fig, "fig10_error_by_hour")
 
 

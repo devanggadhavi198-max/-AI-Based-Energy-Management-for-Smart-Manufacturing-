@@ -101,6 +101,15 @@ def assumptions_table():
     ], columns=["parameter", "assumption"])
 
 
+def flexible_by_hour(f):
+    """Where the flexible load sits: baseline and shifted energy of flexible peak intervals by starting hour."""
+    x = f[f["is_peak"] & f["flexible"]]
+    g = x.assign(removed=x["baseline"] - x["shifted"]).groupby((x.index - pd.Timedelta(C.FREQ)).hour)
+    out = pd.DataFrame({"intervals": g.size(), "mean_kwh": g["baseline"].mean(), "energy_kwh": g["baseline"].sum(), "shifted_kwh": g["removed"].sum()})
+    out["shifted_pct"] = 100 * out["shifted_kwh"] / out["shifted_kwh"].sum()
+    return out.rename_axis("start_hour")
+
+
 def main():
     from src import plots
     from src.data_loader import load_clean
@@ -134,6 +143,7 @@ def main():
                   ("ceiling_kwh", float(ceiling)), ("days_with_shift", int((f.groupby("day").apply(lambda g: (g["baseline"] != g["shifted"]).any())).sum())),
                   ("max_daily_energy_error_kwh", float((daily["baseline"] - daily["shifted"]).abs().max()))],
                  columns=["item", "value"]).to_csv(C.METRICS / "table13c_scenario_diagnostics.csv", index=False)
+    flexible_by_hour(f).to_csv(C.METRICS / "table13e_flexible_by_hour.csv")
     value = []
     for name in list(rows[rows["model"] != "SeasonalNaive"]["model"]) + ["PerfectForecast"]:
         fr = frame.copy()

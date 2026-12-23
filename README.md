@@ -16,7 +16,7 @@ Sathishkumar V E and Shin, C., 2021, DOI 10.24432/C52G8C, licence CC BY 4.0). It
 ## Reproduce everything
 ```bash
 .venv312/bin/python run_all.py          # all phases, raw CSV -> results/
-.venv312/bin/python -m pytest tests      # leakage, split-ordering and energy-conservation tests
+.venv312/bin/python -m pytest tests      # leakage, split-ordering, energy-conservation and significance tests
 ```
 Every script also runs standalone, e.g. `.venv312/bin/python -m src.scenario`.
 
@@ -33,6 +33,7 @@ The metric tables of the reported run are included in `results/metrics/`; predic
 | Table 12 model performance | `results/metrics/table12_model_performance.csv` |
 | Table 13 scenario results / sensitivity | `results/metrics/table13_scenario_results.csv`, `table13_scenario_change.csv`, `table13b_sensitivity.csv` |
 | Figures 7–12 | `results/figures/fig07_…` to `fig12_…` (PDF for LaTeX, PNG for preview) |
+| Diebold-Mariano tests (H1, H2) | `results/metrics/table_dm_tests.csv` |
 | Split boundaries, seeds, versions | `results/metrics/split_boundaries.csv`, `run_info.csv` |
 
 ## Design decisions enforced in code

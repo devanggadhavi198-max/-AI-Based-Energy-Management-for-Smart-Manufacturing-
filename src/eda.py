@@ -1,4 +1,5 @@
 """Phase 2: descriptive statistics (Table 11), Figures 7 and 8, load-type shares and the CO2 check."""
+import numpy as np
 import pandas as pd
 
 from src import config as C
@@ -54,8 +55,26 @@ def profile_summary(df):
     return pd.DataFrame(rows, columns=["item", "value"])
 
 
+def load_type_calendar(df):
+    """Is Load_Type a calendar label? Share of weekday intervals fixed by season and time of day alone (all-light days are holidays)."""
+    start = df.index - pd.Timedelta(C.FREQ)
+    w = pd.DataFrame({"day": start.normalize(), "tod": start.strftime("%H:%M"), "lt": df["Load_Type"].values,
+                      "season": np.select([start.month.isin([6, 7, 8]), start.month.isin([11, 12, 1, 2])], ["summer", "winter"], "other")})
+    w = w[start.dayofweek < 5]
+    holiday = w.groupby("day")["lt"].transform(lambda s: (s == C.FLEXIBLE_LOAD_TYPE).all())
+    work = w[~holiday]
+    mode = work.groupby(["season", "tod"])["lt"].transform(lambda s: s.mode()[0])
+    peak = work[(work["tod"] >= f"{C.PEAK_HOURS[0]:02d}:00") & (work["tod"] < f"{C.PEAK_HOURS[1]:02d}:00")]
+    light = peak.loc[peak["lt"] == C.FLEXIBLE_LOAD_TYPE, "tod"]
+    return pd.DataFrame([("working_days", work["day"].nunique()), ("all_light_weekdays", w.loc[holiday, "day"].nunique()),
+                         ("pct_intervals_fixed_by_season_and_time", 100 * (work["lt"] == mode).mean()),
+                         ("first_light_interval_in_peak_window", light.min()), ("last_light_interval_in_peak_window", light.max())],
+                        columns=["item", "value"])
+
+
 def main():
     df = load_clean()
+    load_type_calendar(df).to_csv(C.METRICS / "eda_load_type_calendar.csv", index=False)
     correlations(df).to_csv(C.METRICS / "eda_correlations.csv")
     profile_summary(df).to_csv(C.METRICS / "eda_profile_summary.csv", index=False)
     descriptive_stats(df).to_csv(C.METRICS / "table11_descriptive_stats.csv")

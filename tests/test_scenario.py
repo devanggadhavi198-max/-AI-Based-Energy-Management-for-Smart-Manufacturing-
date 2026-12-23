@@ -48,3 +48,11 @@ def test_peak_window_weekdays_only():
     assert not peak_mask(idx).any()
     wk = pd.date_range("2018-12-10 08:15", periods=4, freq="15min")          # Monday morning
     assert peak_mask(wk).all()
+
+
+def test_flexible_peak_load_is_the_first_production_hour(clean):
+    """Load_Type is a calendar label: on working days light load inside the peak window is always 08:00-09:00."""
+    from src.eda import load_type_calendar
+    v = load_type_calendar(clean).set_index("item")["value"]
+    assert v["pct_intervals_fixed_by_season_and_time"] == 100
+    assert (v["first_light_interval_in_peak_window"], v["last_light_interval_in_peak_window"]) == ("08:00", "08:45")

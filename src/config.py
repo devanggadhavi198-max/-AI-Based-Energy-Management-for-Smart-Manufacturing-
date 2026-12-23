@@ -62,6 +62,10 @@ DL_BATCH_SIZE = 256
 DL_MAX_EPOCHS = 60
 DL_PATIENCE = 6
 
+# --- Significance testing (Diebold-Mariano) ---------------------------------
+DM_HAC_LAG = 96                              # Newey-West lag: one day of 15-min intervals, for autocorrelated loss differentials
+DM_ALPHA = 0.05
+
 # --- Energy management scenario (assumptions -> table07) -------------------
 TARIFF_PEAK_EUR_KWH = 0.30
 TARIFF_OFFPEAK_EUR_KWH = 0.15
@@ -73,9 +77,10 @@ SENSITIVITY_TARIFFS = [(0.25, 0.15), (0.35, 0.10)]   # (peak, off-peak): narrow 
 SCENARIO_MODEL = "best"                      # use the best model by test MAE
 
 # --- Figures ---------------------------------------------------------------
-FIG_SIZE = (6.3, 3.4)                        # inches, fits a 15 cm text width
-FIG_SIZE_TALL = (6.3, 4.6)
-FONT_SIZE = 9
+FIG_SIZE = (6.3, 2.9)                        # inches, fits a 15 cm text width
+FIG_SIZE_TALL = (6.3, 4.0)
+FONT_SIZE = 10
+FONT_FAMILY = ["Times New Roman", "DejaVu Serif"]  # same typeface as the thesis text, with a fallback
 DPI_PNG = 200
 SAMPLE_WEEK_START = "2018-12-10"             # representative test week (Monday)
 SAMPLE_DAY = "2018-12-12"                    # representative weekday for Figure 11

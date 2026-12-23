@@ -12,6 +12,7 @@ STEPS = [
     ("Phase 5  machine learning models", "src.models.ml_models"),
     ("Phase 6  deep learning models", "src.models.dl_models"),
     ("Phase 7  evaluation and comparison", "src.evaluate"),
+    ("Phase 7  significance tests (Diebold-Mariano)", "src.significance"),
     ("Phase 8  energy management scenario", "src.scenario"),
     ("Phase 9  appendix tables", "src.appendix"),
 ]

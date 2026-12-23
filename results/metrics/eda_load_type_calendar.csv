@@ -1,0 +1,6 @@
+item,value
+working_days,248
+all_light_weekdays,13
+pct_intervals_fixed_by_season_and_time,100.0
+first_light_interval_in_peak_window,08:00
+last_light_interval_in_peak_window,08:45
