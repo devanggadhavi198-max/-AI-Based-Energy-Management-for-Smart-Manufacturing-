@@ -1,4 +1,4 @@
-# AI-Based Predictive Energy Management — thesis code
+# AI-Based Predictive Energy Management thesis code
 
 Forecasts 15-minute industrial electricity consumption (UCI *Steel Industry Energy Consumption*, ID 851, CC BY 4.0)
 with a naive baseline, Linear Regression, Random Forest, XGBoost, LSTM and BiLSTM, and carries the best forecast into a
