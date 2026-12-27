@@ -153,6 +153,11 @@ def main():
                       "cost_saving_eur": r.iloc[0].cost_eur - r.iloc[1].cost_eur,
                       "cost_saving_pct": 100 * (r.iloc[0].cost_eur - r.iloc[1].cost_eur) / r.iloc[0].cost_eur})
     pd.DataFrame(value).to_csv(C.METRICS / "table13d_forecast_value.csv", index=False)
+    _, r = run_scenario(frame.assign(y_pred=float(C.CONSTANT_FORECAST_KWH)), ceiling=ceiling)
+    pd.DataFrame([{"constant_forecast_kwh": C.CONSTANT_FORECAST_KWH, "shifted_energy_kwh": r.iloc[1].shifted_energy_kwh,
+                   "cost_saving_eur": r.iloc[0].cost_eur - r.iloc[1].cost_eur,
+                   "cost_saving_pct": 100 * (r.iloc[0].cost_eur - r.iloc[1].cost_eur) / r.iloc[0].cost_eur}]
+                 ).to_csv(C.METRICS / "table13f_constant_forecast.csv", index=False)
     plots.fig11_shifted_day(f.loc[f["day"] == pd.Timestamp(C.SAMPLE_DAY)])
     plots.fig12_cost_co2(res)
     print(res.round(3).to_string(index=False)); print(pd.DataFrame(sens).round(3).to_string(index=False))

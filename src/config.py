@@ -72,6 +72,7 @@ TARIFF_OFFPEAK_EUR_KWH = 0.15
 PEAK_HOURS = (8, 20)                         # [start, end) local hour, weekdays only
 EMISSION_FACTOR_KG_KWH = 0.42                # constant; equals the factor implied by the dataset CO2 column (results/metrics/eda_co2_check.csv)
 SHIFTABLE_SHARE = 0.20                       # headline cap on flexible load moved
+CONSTANT_FORECAST_KWH = 200                  # deliberately too high forecast: shows overestimation is not penalised
 SENSITIVITY_SHARES = [0.10, 0.20, 0.30]
 SENSITIVITY_TARIFFS = [(0.25, 0.15), (0.35, 0.10)]   # (peak, off-peak): narrow and wide spread
 SCENARIO_MODEL = "best"                      # use the best model by test MAE
